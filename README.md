@@ -1,6 +1,6 @@
 # Snow Strike: Sınıf Arenası
 
-Link: [BURAYI SİZ YAZIN - GitHub Pages URL]
+Link: https://beyzaalicii.github.io/snow-strike-sinif-arenasi/
 Hazırlayan: Beyza (YÖBİ2213 Lab)
 
 ## Fikir
