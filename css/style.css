@@ -1,0 +1,249 @@
+/* Snow Strike: Sinif Arenasi — Retro Arcade Pixel Styling (Mobile + Reduced Motion Ready) */
+:root {
+  --bg-dark: #140A24;
+  --bg-panel: #1D0F36;
+  --bg-panel-alt: #271447;
+  --lilac: #C8A2FF;
+  --lilac-dim: #7E5BA6;
+  --neon-green: #39FF14;
+  --danger-red: #FF3355;
+  --boss-gold: #FFCC00;
+  --ice-white: #F2F7FF;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--ice-white);
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(20, 10, 36, 0) 0px,
+    rgba(20, 10, 36, 0) 2px,
+    rgba(10, 4, 20, 0.15) 3px,
+    rgba(10, 4, 20, 0.15) 4px
+  );
+}
+
+.pixel-box {
+  background-color: var(--bg-panel);
+  border: 3px solid var(--lilac);
+  box-shadow:
+    0 0 0 3px #0B0515,
+    4px 4px 0 3px #0B0515,
+    inset 0 0 0 2px rgba(200, 162, 255, 0.18);
+}
+
+.pixel-box-boss {
+  background-color: #24102E;
+  border: 3px solid var(--boss-gold);
+  box-shadow:
+    0 0 0 3px #0B0515,
+    0 0 18px rgba(255, 204, 0, 0.35);
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--bg-panel-alt);
+  color: var(--ice-white);
+  border: 3px solid var(--lilac);
+  box-shadow: 0 4px 0 #0B0515;
+  padding: 11px 18px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.pixel-btn:hover {
+  background-color: #361C63;
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  transform: translateY(-2px);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0B0515;
+}
+
+.pixel-btn-primary {
+  background-color: #19381E;
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 4px 0 #08180A, 0 0 16px rgba(57, 255, 20, 0.28);
+}
+
+.pixel-btn-primary:hover {
+  background-color: var(--neon-green);
+  color: #140A24;
+  border-color: #FFFFFF;
+}
+
+/* Weapon Slot Buttons in HUD */
+.wpn-slot {
+  background-color: #160B29;
+  border: 2px solid var(--lilac-dim);
+  color: #D8C7F7;
+  cursor: pointer;
+  transition: border-color 0.1s ease, background-color 0.1s ease, color 0.1s ease;
+}
+
+.wpn-slot:hover {
+  border-color: var(--lilac);
+}
+
+.wpn-slot.active {
+  background-color: #1D3524;
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+}
+
+/* Character Cards */
+.char-card {
+  background-color: var(--bg-panel);
+  border: 3px solid var(--lilac-dim);
+  box-shadow: 3px 3px 0 #090412;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.char-card:hover {
+  border-color: var(--lilac);
+  transform: translateY(-2px);
+}
+
+.char-card.selected {
+  background-color: #241344;
+  border-color: var(--neon-green);
+  box-shadow:
+    0 0 0 2px #090412,
+    0 0 18px rgba(57, 255, 20, 0.42);
+  transform: translateY(-2px);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.portrait-frame {
+  border-right: 3px solid var(--lilac-dim);
+}
+
+.char-card.selected .portrait-frame {
+  border-right-color: var(--neon-green);
+}
+
+#gameCanvas,
+#radarCanvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+#gameCanvas {
+  cursor: crosshair;
+  outline: none;
+}
+
+/* Mobile Touch Controls (D-Pad & Action Buttons) */
+.touch-pad-btn {
+  background-color: rgba(29, 15, 54, 0.84);
+  border: 2px solid var(--lilac);
+  color: var(--ice-white);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.touch-pad-btn:active,
+.touch-pad-btn.pressed {
+  background-color: rgba(57, 255, 20, 0.35);
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+@keyframes pulseNeon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.blink-slow {
+  animation: pulseNeon 1.5s infinite ease-in-out;
+}
+
+.retro-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.retro-scroll::-webkit-scrollbar-track {
+  background: #0F071C;
+}
+.retro-scroll::-webkit-scrollbar-thumb {
+  background: var(--lilac);
+}
+
+/* Mobile Responsive Adjustments (< 768px) */
+@media (max-width: 767px) {
+  .pixel-btn {
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+  #radarCanvas {
+    width: 132px;
+    height: 90px;
+  }
+}
+
+/* Accessibility: prefers-reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .pixel-btn:hover,
+  .pixel-btn:active,
+  .char-card:hover,
+  .char-card.selected {
+    transform: none !important;
+  }
+
+  .blink-slow {
+    animation: none !important;
+  }
+}
